@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmet Arda Aslan | Bilgisayar Mühendisliği</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- 3D Model Viewer (Skoda Octavia için) -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+    <!-- Üst Kaydırma İlerleme Çubuğu -->
+    <div id="scrollBar" class="scroll-progress-bar"></div>
+
+    <!-- A³ (A-Küp) Parçalanan Sinematik Açılış Ekranı -->
+    <div id="preloader" class="preloader">
+        <div class="stage-intro">
+            <div id="cubeWrap" class="cube-wrap">
+                <div class="cube">
+                    <div class="face front">A³</div>
+                    <div class="face back">A³</div>
+                    <div class="face right">A</div>
+                    <div class="face left">A</div>
+                    <div class="face top">A</div>
+                    <div class="face bottom">A</div>
+                </div>
+            </div>
+
+            <div id="introName" class="intro-name">
+                <span class="name-line n-1">AHMET</span>
+                <span class="name-line n-2">ARDA</span>
+                <span class="name-line n-3">ASLAN</span>
+                <!-- Lüks Kaligrafi İmza -->
+                <svg viewBox="0 0 360 90" class="intro-sig">
+                    <defs>
+                        <linearGradient id="sigGradIntro" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#e2e8f0"/>
+                            <stop offset="50%" stop-color="#38bdf8"/>
+                            <stop offset="100%" stop-color="#3b82f6"/>
+                        </linearGradient>
+                    </defs>
+                    <path class="intro-sig-path" stroke="url(#sigGradIntro)" d="M24,68 C42,16 62,14 64,66 M36,48 C54,44 74,40 88,42 C96,26 106,26 104,56 C114,42 126,38 128,54 C140,36 154,36 152,56 C168,42 180,22 178,56 C192,38 206,26 212,56 C224,38 238,38 242,54 C256,22 272,22 278,56 C294,40 310,36 318,52" />
+                    <path class="intro-sig-line" stroke="url(#sigGradIntro)" d="M18,74 Q180,58 340,70" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Üst Yüzen Menü (Navbar) -->
+    <header class="floating-nav-wrap">
+        <nav class="floating-nav">
+            <a href="#home" class="nav-brand">A³<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Ana Sayfa</a></li>
+                <li><a href="#about">Hakkımda</a></li>
+                <li><a href="#garage">Aracım</a></li>
+                <li><a href="#experience">Eğitim</a></li>
+                <li><a href="#projects">Projeler</a></li>
+                <li><a href="#contact">İletişim</a></li>
+            </ul>
+            <button id="themeToggle" class="theme-btn" aria-label="Temayı Değiştir" title="Karanlık / Aydınlık Mod">
+                <span id="themeIcon">☀️</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO BÖLÜMÜ -->
+        <section id="home" class="hero container">
+            <div class="hero-left">
+                <span class="status-badge hero-anim d-1"><span class="pulse-dot"></span> Portfolyo 2026</span>
+                <h1 class="hero-anim d-2">Merhaba, ben<br><span class="gradient-text">Ahmet Arda Aslan</span></h1>
+                <p class="typewriter-line hero-anim d-3">
+                    <span id="typewriter"></span><span class="cursor">|</span>
+                </p>
+                <p class="hero-desc hero-anim d-4">
+                    Batman Üniversitesi Bilgisayar Mühendisliği 1. sınıf öğrencisiyim.
+                    Temel yazılım ve algoritma mantığını öğreniyor, gelecekte
+                    <strong>Siber Güvenlik</strong> alanında uzmanlaşmayı hedefliyorum.
+                </p>
+                <div class="hero-actions hero-anim d-5">
+                    <a href="#garage" class="btn btn-primary">3D Aracımı İncele</a>
+                    <a href="#projects" class="btn btn-outline">Projelerim</a>
+                </div>
+                <div class="hero-socials hero-anim d-6">
+                    <a href="https://www.instagram.com/asln.ahmt7/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="mailto:aslanahmetarda78@gmail.com" aria-label="E-posta" title="E-posta">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                    </a>
+                    <a href="tel:05356886024" aria-label="Telefon" title="Telefon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.32 1.6.59 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.72-1.16a2 2 0 0 1 2.11-.45c.76.27 1.55.47 2.36.59A2 2 0 0 1 22 16.92z"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-right hero-anim-zoom">
+                <div class="avatar-ring">
+                    <img src="images/profil.jpg" alt="Ahmet Arda Aslan" onerror="this.onerror=null; this.src='images/gun-batimi.jpg';">
+                </div>
+                <div class="floating-pill pill-1">🛡️ Siber Güvenlik</div>
+                <div class="floating-pill pill-2">💻 C Programlama</div>
+                <div class="floating-pill pill-3">🚘 Octavia 2023</div>
+
+                <!-- Hero Lüks İmza -->
+                <div class="signature-wrap">
+                    <svg viewBox="0 0 360 90" class="signature-svg">
+                        <defs>
+                            <linearGradient id="sigGradHero" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#f8fafc"/>
+                                <stop offset="50%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#3b82f6"/>
+                            </linearGradient>
+                        </defs>
+                        <path class="sig-path" stroke="url(#sigGradHero)" d="M24,68 C42,16 62,14 64,66 M36,48 C54,44 74,40 88,42 C96,26 106,26 104,56 C114,42 126,38 128,54 C140,36 154,36 152,56 C168,42 180,22 178,56 C192,38 206,26 212,56 C224,38 238,38 242,54 C256,22 272,22 278,56 C294,40 310,36 318,52" />
+                        <path class="sig-flourish" stroke="url(#sigGradHero)" d="M18,74 Q180,58 340,70" />
+                    </svg>
+                    <span class="sig-label">Ahmet Arda Aslan</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- KAYAN YAZI ŞERİDİ -->
+        <div class="marquee-wrap">
+            <div class="marquee-track">
+                <span>C PROGRAMLAMA</span> • <span>SİBER GÜVENLİK</span> • <span>SKODA OCTAVIA 2023</span> •
+                <span>ALGORİTMALAR</span> • <span>HTML5 &amp; CSS3</span> • <span>JAVASCRIPT</span> •
+                <span>BATMAN ÜNİVERSİTESİ</span> • <span>C PROGRAMLAMA</span> • <span>SİBER GÜVENLİK</span> •
+                <span>SKODA OCTAVIA 2023</span> • <span>ALGORİTMALAR</span> • <span>HTML5 &amp; CSS3</span> •
+            </div>
+        </div>
+
+        <!-- HAKKIMDA (Karadelik Geçişli) -->
+        <section id="about" class="section blackhole-section">
+            <div class="bh-overlay">
+                <div class="bh-core"></div>
+            </div>
+            <div class="container bh-content">
+                <div class="section-head vortex-item v-1">
+                    <p class="section-kicker">Ben Kimim?</p>
+                    <h2>Hakkımda</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-photo-card vortex-item v-2">
+                        <img src="images/gun-batimi.jpg" alt="Ahmet Arda Aslan">
+                    </div>
+
+                    <div class="about-cards">
+                        <div class="glass-card vortex-item v-3">
+                            <h3>Ben Kimim?</h3>
+                            <p>
+                                Muş'ta yaşıyorum ve Bilgisayar Mühendisliği okumak için Batman'a geldim.
+                                Bilican Anadolu Lisesi'nden mezun olduktan sonra Batman Üniversitesi'nde
+                                mühendislik eğitimime başladım.
+                            </p>
+                        </div>
+                        <div class="glass-card vortex-item v-4">
+                            <h3>Yaklaşımım &amp; Hedefim</h3>
+                            <p>
+                                Sistemlerin nasıl çalıştığını ve nasıl korunabileceğini merak ediyorum.
+                                C dili ve algoritma temellerimi güçlendirerek ileride <strong>Siber Güvenlik</strong>
+                                alanında uzmanlaşmak ve güvenilir sistemler geliştirmek istiyorum.
+                            </p>
+                        </div>
+                        <div class="glass-card info-grid vortex-item v-5">
+                            <div><span>Ad Soyad</span><strong>Ahmet Arda Aslan</strong></div>
+                            <div><span>Doğum Tarihi</span><strong>22.07.2008 (18)</strong></div>
+                            <div><span>Memleket</span><strong>Muş / Batman</strong></div>
+                            <div><span>E-posta</span><strong>aslanahmetarda78@gmail.com</strong></div>
+                            <div><span>Telefon</span><strong>0535 688 60 24</strong></div>
+                            <div><span>Okul</span><strong>Batman Üniversitesi</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ÖZEL GARAJ: 2023 SKODA OCTAVIA (3D MODEL + GALERİ) -->
+        <section id="garage" class="section blackhole-section">
+            <div class="bh-overlay">
+                <div class="bh-core"></div>
+            </div>
+            <div class="container bh-content">
+                <div class="section-head vortex-item v-1">
+                    <p class="section-kicker">Kişisel Garaj</p>
+                    <h2>Škoda Octavia 2023</h2>
+                    <p class="section-sub">34 GMG 065 • 3D Etkileşimli Showroom &amp; Gerçek Galeri</p>
+                </div>
+
+                <!-- 3D Model Viewer -->
+                <div class="garage-3d-card glass-card vortex-item v-2">
+                    <model-viewer
+                        id="skodaModel"
+                        src="models/skoda/scene.gltf"
+                        poster="images/octavia-2.jpg"
+                        alt="2023 Skoda Octavia 3D Model"
+                        camera-controls
+                        auto-rotate
+                        auto-rotate-delay="1200"
+                        shadow-intensity="1.2"
+                        exposure="1.05"
+                        environment-image="neutral"
+                        style="width: 100%; height: 440px; border-radius: 12px; background: radial-gradient(circle at 50% 40%, #1e293b 0%, #05070d 78%);">
+                    </model-viewer>
+                    <div class="garage-bar">
+                        <span><strong>Model:</strong> Škoda Octavia (2023)</span>
+                        <span><strong>Plaka:</strong> 34 GMG 065</span>
+                        <span class="hint">Fareyle döndür • Tekerlekle yakınlaştır</span>
+                    </div>
+                </div>
+
+                <!-- Gerçek Fotoğraflar -->
+                <div class="garage-gallery">
+                    <div class="gallery-card vortex-item v-3">
+                        <img src="images/octavia-1.jpg" alt="Skoda Octavia Göl Kenarı Ön ve Arka">
+                    </div>
+                    <div class="gallery-card vortex-item v-4">
+                        <img src="images/octavia-2.jpg" alt="Skoda Octavia Gün Batımı Arka">
+                    </div>
+                    <div class="gallery-card vortex-item v-5">
+                        <img src="images/octavia-3.jpg" alt="Skoda Octavia Ön Görünüm">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EĞİTİM & GELİŞİM (Karadelik Geçişli) -->
+        <section id="experience" class="section blackhole-section">
+            <div class="bh-overlay">
+                <div class="bh-core"></div>
+            </div>
+            <div class="container bh-content">
+                <div class="section-head vortex-item v-1">
+                    <p class="section-kicker">Yolculuğum</p>
+                    <h2>Eğitim &amp; Gelişim</h2>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item left vortex-item v-2">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card glass-card">
+                            <span class="time-badge">2026 - Günümüz</span>
+                            <h3>Bilgisayar Mühendisliği (1. Sınıf)</h3>
+                            <h4>Batman Üniversitesi</h4>
+                            <p>C Programlama, Algoritmalar, Matematik, Fizik ve Bilgisayar Mühendisliğine Giriş dersleriyle temel mühendislik altyapısı oluşturuyorum.</p>
+                            <div class="tags">
+                                <span>C</span><span>Algoritma</span><span>HTML/CSS</span><span>JS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item right vortex-item v-3">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card glass-card">
+                            <span class="time-badge">Gelecek Hedefi</span>
+                            <h3>Siber Güvenlik Uzmanlığı</h3>
+                            <h4>Kariyer Odak Alanı</h4>
+                            <p>Ağ güvenliği, sistem analizi, etik hackerlık ve güvenli yazılım geliştirme konularında kendimi geliştirerek uzmanlaşmayı hedefliyorum.</p>
+                            <div class="tags">
+                                <span>Ağ Güvenliği</span><span>Linux</span><span>Güvenli Kod</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item left vortex-item v-4">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card glass-card">
+                            <span class="time-badge">Lise Eğitimi</span>
+                            <h3>Bilican Anadolu Lisesi</h3>
+                            <h4>Muş — Mezun</h4>
+                            <p>Lise eğitimimi Muş'ta Bilican Anadolu Lisesi'nde tamamlayarak sayısal alanda üniversiteye yerleştim.</p>
+                            <div class="tags">
+                                <span>Sayısal</span><span>Muş</span><span>Mezun</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJELER (Karadelik Geçişli) -->
+        <section id="projects" class="section blackhole-section">
+            <div class="bh-overlay">
+                <div class="bh-core"></div>
+            </div>
+            <div class="container bh-content">
+                <div class="section-head vortex-item v-1">
+                    <p class="section-kicker">Seçilmiş Çalışmalar</p>
+                    <h2>Projelerim</h2>
+                </div>
+
+                <div class="projects-grid">
+                    <article class="project-card glass-card vortex-item v-2">
+                        <div class="project-img">
+                            <img src="images/fibonacci.png" alt="C ile Fibonacci Dizisi">
+                        </div>
+                        <div class="project-body">
+                            <span class="project-tag">C / Algoritma</span>
+                            <h3>Fibonacci Dizisi Hesaplayıcı</h3>
+                            <p>Kullanıcının girdiği terim sayısına göre Fibonacci dizisini hesaplayan ve büyük sayılarda taşma olmaması için <code>unsigned long long</code> kullanan C programı.</p>
+                            <button class="btn btn-primary btn-sm open-code" data-target="fibonacci">C Kodunu İncele</button>
+                        </div>
+                    </article>
+
+                    <article class="project-card glass-card vortex-item v-3">
+                        <div class="project-img">
+                            <img src="images/vki.png" alt="C ile VKİ ve İdeal Kilo Hesaplama">
+                        </div>
+                        <div class="project-body">
+                            <span class="project-tag">C / Konsol Uygulaması</span>
+                            <h3>Kilo-Boy Endeksi (VKİ) Hesaplayıcı</h3>
+                            <p>Boy ve kilo değerlerine göre Vücut Kitle İndeksini hesaplayıp zayıf, normal, fazla kilolu veya obez kategorisini belirleyen C uygulaması.</p>
+                            <button class="btn btn-primary btn-sm open-code" data-target="vki">C Kodunu İncele</button>
+                        </div>
+                    </article>
+
+                    <article class="project-card glass-card vortex-item v-4">
+                        <div class="project-img">
+                            <img src="images/vesikalik.jpg" alt="Kişisel Portfolyo Web Sitesi" class="img-top">
+                        </div>
+                        <div class="project-body">
+                            <span class="project-tag">HTML5 / CSS3 / JS</span>
+                            <h3>Kişisel Portfolyo Sitesi</h3>
+                            <p>A³ parçalanan küp açılış ekranı, karadelik scroll geçişleri, 3D Skoda Octavia showroom ve modern tasarım.</p>
+                            <a href="#home" class="btn btn-outline btn-sm">En Üste Dön</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- İLETİŞİM (Karadelik Geçişli) -->
+        <section id="contact" class="section blackhole-section">
+            <div class="bh-overlay">
+                <div class="bh-core"></div>
+            </div>
+            <div class="container bh-content">
+                <div class="section-head vortex-item v-1">
+                    <p class="section-kicker">Bana Ulaş</p>
+                    <h2>İletişim</h2>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="glass-card vortex-item v-2">
+                        <h3>İletişim Bilgileri</h3>
+                        <p class="contact-lead">Projeler, dersler veya siber güvenlik üzerine sohbet etmek için her zaman ulaşabilirsin.</p>
+                        <ul class="contact-list">
+                            <li><span>E-posta</span><a href="mailto:aslanahmetarda78@gmail.com">aslanahmetarda78@gmail.com</a></li>
+                            <li><span>Telefon</span><a href="tel:05356886024">0535 688 60 24</a></li>
+                            <li><span>Instagram</span><a href="https://www.instagram.com/asln.ahmt7/" target="_blank" rel="noopener">@asln.ahmt7</a></li>
+                        </ul>
+                    </div>
+
+                    <form id="contactForm" class="glass-card contact-form vortex-item v-3" novalidate>
+                        <div class="form-group">
+                            <label for="name">Ad Soyad</label>
+                            <input type="text" id="name" placeholder="Adınız ve soyadınız">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-posta</label>
+                            <input type="email" id="email" placeholder="ornek@mail.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mesaj</label>
+                            <textarea id="message" rows="4" placeholder="Mesajınızı yazın..."></textarea>
+                        </div>
+                        <div id="formMessage" class="form-message"></div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Mesajı Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Ahmet Arda Aslan — Batman Üniversitesi Bilgisayar Mühendisliği</p>
+        </div>
+    </footer>
+
+    <!-- C Kodu Modal Penceresi -->
+    <div id="codeModal" class="modal" aria-hidden="true">
+        <div class="modal-box">
+            <div class="modal-head">
+                <span id="modalTitle">Kod İnceleyici</span>
+                <div>
+                    <button id="copyCodeBtn" class="btn btn-primary btn-sm">Kopyala</button>
+                    <button id="closeModal" class="close-btn">&times;</button>
+                </div>
+            </div>
+            <pre><code id="modalCode"></code></pre>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
